@@ -1,6 +1,6 @@
 # MSSQL_rid_brute
 
-**MSSQL RID brute-forcer** — a small Python utility to enumerate user accounts by brute-forcing Relative Identifiers (RIDs) via an MSSQL Server connection.
+**MSSQL RID brute-forcer** — a small Python utility to enumerate user accounts by brute-forcing Relative Identifiers (RIDs) via a MSSQL Server connection.
 
 ---
 
@@ -18,7 +18,7 @@
 ---
 
 ## Description
-This repository contains `MSSQL_rid_brute.py`, a script that connects to an MSSQL Server and attempts to discover valid accounts by iterating RIDs and calling `SUSER_SNAME` for generated SIDs. It's intended for authorized security testing and research in controlled environments.
+This repository contains `MSSQL_rid_brute.py`, a script that connects to a MSSQL Server and attempts to discover valid accounts by iterating RIDs and calling `SUSER_SNAME` for generated SIDs. It's intended for authorized security testing and research in controlled environments.
 
 ## Requirements
 - Python 3
