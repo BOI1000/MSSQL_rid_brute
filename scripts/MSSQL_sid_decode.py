@@ -11,7 +11,6 @@ def mssql_sid_decode(sid):
         if sid.lower().startswith('0x'):
             sid = sid[2:]
         sid_bytes = bytes.fromhex(sid)
-
     else:
         raise TypeError("SID must be bytes or hex string")
 
@@ -42,7 +41,6 @@ def sid_to_string(sid):
         raise ValueError(f"SID data is too short for {number_of_sub_authorities} sub-authorities")
 
     sub_ids = [struct.unpack('<I', sid[8 + i*4:12 + i*4])[0] for i in range(number_of_sub_authorities)]
-
     return 'S-' + str(revision) + '-' + str(iav) + ''.join(['-' + str(sub_id) for sub_id in sub_ids])
 
 def sid_to_hex(sid):
@@ -78,9 +76,16 @@ if __name__ == "__main__":
         if args.encode:
             hex_sid = sid_to_hex(args.sid)
             print(f"Hex SID: {hex_sid}")
-        else:
-            user_sid, domain_sid, rid = mssql_sid_decode(args.sid)
-            # Align labels so values begin in the same column (use ljust to avoid nested format-spec issues)
+            sys.exit(0)
+    
+    except Exception as e:
+        print(f"Error encoding SID: {e}")
+        sys.exit(1)
+
+    try:
+        
+        user_sid, domain_sid, rid = mssql_sid_decode(args.sid)
+        # Align labels so values begin in the same column (use ljust to avoid nested format-spec issues)
         label_width = max(len("Domain SID:"), len("User SID:"), len("RID:"))
         label_domain = "Domain SID:".ljust(label_width)
         label_user = "User SID:".ljust(label_width)
@@ -88,6 +93,7 @@ if __name__ == "__main__":
         print(f"{label_domain} {domain_sid}")
         print(f"{label_user} {user_sid}")
         print(f"{label_rid} {rid}")
+
     except Exception as e:
         print(f"Error decoding SID: {e}")
         sys.exit(1)

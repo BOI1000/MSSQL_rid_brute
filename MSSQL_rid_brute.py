@@ -3,7 +3,7 @@ import pymssql as mssql
 import argparse
 import signal
 import sys
-from scripts import mssql_sid_decode
+from scripts.MSSQL_sid_decode import mssql_sid_decode
 
 STOP_REQUESTED = False
 
