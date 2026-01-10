@@ -125,6 +125,7 @@ if __name__ == "__main__":
     parser.add_argument("--start-rid", type=int, default=495, help="Starting RID (default: 495).")
     parser.add_argument("--end-rid", type=int, default=1500, help="Ending RID (default: 1500).")
     args = parser.parse_args()
-   
+    # TODO: Add -o option to save usernames to a file.
+
     signal.signal(signal.SIGINT, sigint_handler)
     mssql_rid_brute(args.server, args.database, args.username, args.password, args.target, args.start_rid, args.end_rid)

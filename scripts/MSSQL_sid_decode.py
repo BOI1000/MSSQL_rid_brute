@@ -65,6 +65,7 @@ def sid_to_hex(sid):
     return "0x" + sid_bytes.hex()
 
 # TODO: Add a function: get_sid_info(sid), copying the MSSQL's "SUSER_SNAME" function behavior.
+# TODO: Add the encode option documentation to README.md
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Decode MSSQL SIDs from hex format to string format.")
@@ -83,7 +84,6 @@ if __name__ == "__main__":
         sys.exit(1)
 
     try:
-        
         user_sid, domain_sid, rid = mssql_sid_decode(args.sid)
         # Align labels so values begin in the same column (use ljust to avoid nested format-spec issues)
         label_width = max(len("Domain SID:"), len("User SID:"), len("RID:"))
